@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1797547681">
 </head>
 <body>
 <header><div class="wrap">
@@ -23,7 +23,7 @@
 <h2>Telegram</h2>
 <p>Самый быстрый способ связаться. Пишите в любое время, отвечаю в течение дня.</p>
 <p style="font:500 22px Unbounded,sans-serif" data-tg-text>@Ezro177</p>
-<a class="btn" data-tg href="#">Открыть чат</a>
+<a class="btn" data-tg href="https://t.me/Ezro177" target="_blank" rel="noopener">Открыть чат</a>
 </div>
 <form id="order">
 <label>Что нужно<select id="service" name="service">
@@ -38,7 +38,7 @@
 <button class="btn" type="submit">Собрать заявку</button>
 <div class="out" id="out" aria-live="polite"></div>
 <p id="st" class="note" aria-live="polite"></p>
-<a class="btn" id="go" data-tg href="#" hidden>Отправить в Telegram</a>
+<a class="btn" id="go" data-tg href="https://t.me/Ezro177" target="_blank" rel="noopener" hidden>Отправить в Telegram</a>
 </form>
 </div></section>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
@@ -49,10 +49,10 @@
 <p>Сайты, боты, курсовые и презентации под ключ. Работаю удалённо, по всей России.</p></div>
 <div class="fcol"><h4>Разделы</h4><nav class="fl2" aria-label="Разделы в подвале"><a href="index.html">Главная</a><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="contacts.html">Заказать</a></nav></div>
 <div class="fcol"><h4>Услуги</h4><div class="fsvc"><a href="services.html#web"><span>Сайты</span><i>от 15 000 ₽</i></a><a href="services.html#bot"><span>Telegram-боты</span><i>3 000 ₽</i></a><a href="services.html#doc"><span>Курсовые</span><i>от 1 500 ₽</i></a><a href="services.html#pres"><span>Презентации</span><i>500 ₽</i></a></div></div>
-<div class="fcol fcontact"><h4>Связь</h4><a class="btn ghost fbtn" data-tg href="#">Написать в Telegram</a><span>Отвечаю в течение дня</span></div>
+<div class="fcol fcontact"><h4>Связь</h4><a class="btn ghost fbtn" data-tg href="https://t.me/Ezro177" target="_blank" rel="noopener">Написать в Telegram</a><span>Отвечаю в течение дня</span></div>
 </div>
 <div class="wrap fbottom"><span>© <span data-year>2026</span> Danil.dev</span><span>Сделано с кодом и 3D</span></div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=1797547681"></script>
 
 </body>
 </html>
