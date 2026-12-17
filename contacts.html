@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Заказать — связаться в Telegram | Danil.dev</title>
 <meta name="claude:search" content="Страница заказа: форма заявки (услуга, имя, срок, бюджет, описание задачи), которая собирает готовое сообщение и копирует его для отправки в Telegram, и карточка с контактом Telegram.">
-<meta name="description" content="Разработка сайтов, Telegram-ботов и помощь с курсовыми работами. Заказы через Telegram.">
+<meta name="description" content="Разработка сайтов, Telegram-ботов, курсовые работы, презентации и доклады. Заказы через Telegram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
 </div>
 <form id="order">
 <label>Что нужно<select id="service" name="service">
-<option value="Сайт">Сайт</option><option value="Telegram-бот">Telegram-бот</option><option value="Курсовая работа">Курсовая работа</option><option value="Другое">Другое</option>
+<option value="Сайт">Сайт</option><option value="Telegram-бот">Telegram-бот</option><option value="Курсовая работа">Курсовая работа</option><option value="Презентация / доклад">Презентация / доклад</option><option value="Другое">Другое</option>
 </select></label>
 <div class="row2">
 <label>Ваше имя<input id="cname" name="cname" required autocomplete="name"></label>
@@ -44,7 +44,7 @@
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </main>
 <footer><div class="wrap">
-<span>© <span data-year>2026</span> Danil.dev · сайты, боты, курсовые</span>
+<span>© <span data-year>2026</span> Danil.dev · сайты, боты, курсовые, презентации</span>
 <a data-tg href="#">Telegram: <span data-tg-text>@your_username</span></a>
 </div></footer>
 <script src="site.js"></script>
