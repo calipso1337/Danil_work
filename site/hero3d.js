@@ -69,7 +69,7 @@ function start() {
     rr(g, 350, 430, 230, 72, 20); g.fill(); g.stroke();
     g.fillStyle = '#fff'; g.fillText('Подробнее', 400, 476);
     // карточки услуг
-    [['#c25bff', 'Сайты'], ['#38c8ff', 'Боты'], ['#ff9a3d', 'Курсовые']].forEach(([c, s], i) => {
+    [['#c25bff', 'Сайты'], ['#38c8ff', 'Боты'], ['#ff9a3d', 'Курсовые'], ['#ff3ea5', 'Слайды']].forEach(([c, s], i) => {
       const x = 700 + (i % 2) * 270, y = 180 + Math.floor(i / 2) * 200;
       g.fillStyle = 'rgba(255,255,255,.06)'; g.strokeStyle = 'rgba(255,255,255,.14)'; rr(g, x, y, 250, 180, 22); g.fill(); g.stroke();
       const q = g.createLinearGradient(x + 24, y + 24, x + 84, y + 84); q.addColorStop(0, c); q.addColorStop(1, 'rgba(255,255,255,.25)');
@@ -78,7 +78,7 @@ function start() {
       g.fillStyle = 'rgba(255,255,255,.35)'; rr(g, x + 24, y + 146, 150, 10, 5); g.fill();
     });
     // нижняя строка
-    ['15 000 ₽', '3 000 ₽', '1 500 ₽', '24/7'].forEach((s, i) => {
+    ['15 000 ₽', '3 000 ₽', '1 500 ₽', '500 ₽'].forEach((s, i) => {
       g.fillStyle = 'rgba(255,255,255,.05)'; rr(g, 60 + i * 290, 620, 270, 120, 18); g.fill();
       g.fillStyle = '#e9a3ff'; g.font = '600 34px Unbounded, Inter, sans-serif'; g.fillText(s, 84 + i * 290, 690);
       g.fillStyle = 'rgba(255,255,255,.4)'; rr(g, 84 + i * 290, 708, 120, 8, 4); g.fill();
@@ -102,6 +102,10 @@ function start() {
     } else if (kind === 'bot') {
       g.beginPath(); g.moveTo(214, 52); g.lineTo(40, 124); g.lineTo(104, 146); g.lineTo(124, 206); g.lineTo(150, 164); g.lineTo(196, 200); g.closePath(); g.stroke();
       g.beginPath(); g.moveTo(104, 146); g.lineTo(196, 80); g.stroke();
+    } else if (kind === 'pres') {
+      rr(g, 34, 44, 188, 128, 16); g.stroke();
+      g.beginPath(); g.moveTo(128, 172); g.lineTo(128, 204); g.moveTo(90, 222); g.lineTo(128, 204); g.lineTo(166, 222); g.stroke();
+      g.lineWidth = 16; g.beginPath(); g.moveTo(80, 146); g.lineTo(80, 124); g.moveTo(116, 146); g.lineTo(116, 92); g.moveTo(152, 146); g.lineTo(152, 108); g.moveTo(186, 146); g.lineTo(186, 80); g.stroke();
     } else {
       g.beginPath(); g.moveTo(128, 56); g.lineTo(228, 104); g.lineTo(128, 152); g.lineTo(28, 104); g.closePath(); g.stroke();
       g.beginPath(); g.moveTo(68, 124); g.lineTo(68, 172); g.quadraticCurveTo(128, 214, 188, 172); g.lineTo(188, 124); g.stroke();
@@ -325,8 +329,8 @@ function start() {
   glass.position.set(0, LH / 2 + 0.03, 0.012); add(glass, lid, [0, 0.12, 1.15]);
 
   // ---------- стеклянные иконки услуг ----------
-  const tints = [0xc25bff, 0x38c8ff, 0xff9a3d];
-  const kinds = ['web', 'bot', 'doc'];
+  const tints = [0xc25bff, 0x38c8ff, 0xff9a3d, 0xff3ea5];
+  const kinds = ['web', 'bot', 'doc', 'pres'];
   const tileGeo = new RoundedBoxGeometry(0.95, 0.95, 0.26, 8, 0.14);
   const tiles = kinds.map((k, i) => {
     const g = new THREE.Group();
@@ -348,24 +352,24 @@ function start() {
   function layout(aspect) {
     if (aspect < 0.8) return {
       dist: 15.5, look: V(0, 0.6, 0),
-      H: { lp: V(0, -2.35, 0), lry: -0.5, ls: 0.82, t: [V(-1.55, -0.15, 0.6), V(1.6, 0.1, 0.4), V(1.5, -3.6, 0.9)] },
-      E: { lp: V(0, -0.05, 0), lry: -0.3, ls: 0.5, t: [V(-1.55, 2.5, 0.6), V(1.55, 2.5, 0.6), V(1.6, 0.4, 0.8)] },
-      F: { lp: V(0, -2.4, 0), lry: -0.15, ls: 0.82, t: [V(-1.3, -0.1, 0.7), V(0, 0.35, 0.7), V(1.3, -0.1, 0.7)] },
+      H: { lp: V(0, -2.35, 0), lry: -0.5, ls: 0.82, t: [V(-1.55, -0.15, 0.6), V(1.6, 0.1, 0.4), V(1.5, -3.6, 0.9), V(-1.5, -3.5, 0.9)] },
+      E: { lp: V(0, -0.05, 0), lry: -0.3, ls: 0.5, t: [V(-1.55, 2.5, 0.6), V(1.55, 2.5, 0.6), V(1.6, 0.4, 0.8), V(-1.6, 0.4, 0.8)] },
+      F: { lp: V(0, -2.4, 0), lry: -0.15, ls: 0.82, t: [V(-1.45, -0.1, 0.7), V(-0.48, 0.3, 0.7), V(0.48, 0.3, 0.7), V(1.45, -0.1, 0.7)] },
       dock: true, ts: 0.75
     };
     if (aspect < 1.25) return {
       dist: 12, look: V(0, 0.7, 0),
-      H: { lp: V(0, -1.5, 0), lry: -0.5, ls: 0.9, t: [V(-2.3, -0.2, 0.5), V(2.3, 0.2, 0.4), V(2.0, -2.4, 0.9)] },
-      E: { lp: V(0, -0.6, 0), lry: -0.3, ls: 0.6, t: [V(-2.35, 2.0, 0.5), V(2.35, 2.0, 0.5), V(2.35, -0.4, 0.8)] },
-      F: { lp: V(0, -1.5, 0), lry: -0.2, ls: 0.9, t: [V(-2.2, 0.6, 0.6), V(0, 1.05, 0.6), V(2.2, 0.6, 0.6)] },
+      H: { lp: V(0, -1.5, 0), lry: -0.5, ls: 0.9, t: [V(-2.3, -0.2, 0.5), V(2.3, 0.2, 0.4), V(2.0, -2.4, 0.9), V(-2.0, -2.5, 0.9)] },
+      E: { lp: V(0, 0.35, 0), lry: -0.3, ls: 0.55, t: [V(-2.35, 2.45, 0.5), V(2.35, 2.45, 0.5), V(2.35, 0.65, 0.8), V(-2.35, 0.65, 0.8)] },
+      F: { lp: V(0, -1.5, 0), lry: -0.2, ls: 0.9, t: [V(-2.4, 0.6, 0.6), V(-0.8, 1.05, 0.6), V(0.8, 1.05, 0.6), V(2.4, 0.6, 0.6)] },
       dock: true, ts: 0.85
     };
     return {
       dist: 10, look: V(0, 0.75, 0),
-      H: { lp: V(2.05, -0.35, 0), lry: -0.55, ls: 1, t: [V(0.05, 2.15, 0.6), V(3.8, 1.95, 0.3), V(3.9, -0.55, 1)] },
-      E: { lp: V(0, -0.75, 0), lry: -0.3, ls: 0.72, t: [V(-2.45, 2.0, 0.4), V(2.45, 0.75, 0.4), V(-2.45, -0.65, 0.6)] },
-      F: { lp: V(2.05, -0.35, 0), lry: -0.42, ls: 1, t: [V(0.45, 1.85, 0.6), V(2.05, 2.55, 0.4), V(3.65, 1.85, 0.6)] },
-      dir: ['left', 'right', 'left'], ts: 1
+      H: { lp: V(2.05, -0.35, 0), lry: -0.55, ls: 1, t: [V(0.05, 2.15, 0.6), V(3.8, 1.95, 0.3), V(3.9, -0.55, 1), V(0.35, -0.95, 1.1)] },
+      E: { lp: V(0, -0.75, 0), lry: -0.3, ls: 0.72, t: [V(-2.45, 1.6, 0.4), V(2.45, 1.6, 0.4), V(-2.45, -1.0, 0.6), V(2.45, -1.0, 0.6)] },
+      F: { lp: V(2.05, -0.35, 0), lry: -0.42, ls: 1, t: [V(0.4, 1.8, 0.6), V(1.5, 2.55, 0.4), V(2.6, 2.55, 0.4), V(3.7, 1.8, 0.6)] },
+      dir: ['left', 'right', 'left', 'right'], top: 170, ts: 1
     };
   }
   let L;
@@ -471,7 +475,7 @@ function start() {
       } else {
         x = sx - cw / 2; y = d === 'up' ? sy - r - 40 - ch : sy + r + 40; dy = d === 'up' ? -16 : 16;
       }
-      x = clamp(x, 8, vw - cw - 8); y = clamp(y, 70, vh - ch - 8);
+      x = clamp(x, 8, vw - cw - 8); y = clamp(y, L.top || 70, vh - ch - 8);
       c.style.transform = `translate(${(x + (1 - o) * dx).toFixed(1)}px,${(y + (1 - o) * dy).toFixed(1)}px)`;
     });
 
