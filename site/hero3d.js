@@ -1,6 +1,6 @@
-import * as THREE from './vendor/three.module.min.js';
-import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const story = document.getElementById('story');
 const canvas = document.getElementById('gl');
