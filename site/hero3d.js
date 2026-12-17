@@ -121,9 +121,7 @@ function start() {
   const aluDark = new THREE.MeshPhysicalMaterial({ color: 0x24212a, metalness: 0.9, roughness: 0.4 });
   const keyMat = new THREE.MeshStandardMaterial({ color: 0x131117, roughness: 0.5, metalness: 0.15 });
   const keyTop = new THREE.MeshStandardMaterial({ color: 0x1b1820, roughness: 0.35, metalness: 0.1 });
-  const wellMat = new THREE.MeshStandardMaterial({ color: 0x09080b, roughness: 0.9 });
-  const glowMat = new THREE.MeshBasicMaterial({ color: 0xb24dff, transparent: true, opacity: 0.55, toneMapped: false });
-  const bezelMat = new THREE.MeshPhysicalMaterial({ color: 0x040405, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 });
+      const bezelMat = new THREE.MeshPhysicalMaterial({ color: 0x040405, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 });
   const padMat = new THREE.MeshPhysicalMaterial({ color: 0x34303b, roughness: 0.22, metalness: 0.7, clearcoat: 0.9, clearcoatRoughness: 0.1 });
   const screenMat = new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false });
   const rubber = new THREE.MeshStandardMaterial({ color: 0x0b0a0c, roughness: 0.95 });
@@ -140,30 +138,87 @@ function start() {
     return obj;
   };
   const W = 3.2, D = 2.2, T = 0.12;
-  const base = new THREE.Mesh(new RoundedBoxGeometry(W, T, D, 6, 0.055), alu); base.position.y = T / 2;
-  add(base, lap, [0, -0.75, 0]);
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  // ---- корпус: верхняя панель и нижняя крышка ----
+  const top = new THREE.Mesh(new RoundedBoxGeometry(W, 0.075, D, 6, 0.035), alu); top.position.y = T - 0.0375;
+  add(top, lap, [0, 0.32, -0.65]);
+  const bottom = new THREE.Mesh(new RoundedBoxGeometry(W, 0.05, D, 6, 0.024), alu); bottom.position.y = 0.025;
+  add(bottom, lap, [0, -0.95, 0.35]);
+  // винты нижней крышки
+  const screwGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.012, 16), screwMat = new THREE.MeshStandardMaterial({ color: 0x7a7584, metalness: 1, roughness: 0.35 });
+  for (const [x, z] of [[-1.5, -1], [-0.5, -1], [0.5, -1], [1.5, -1], [-1.5, 1], [-0.5, 1], [0.5, 1], [1.5, 1], [-1.5, 0], [1.5, 0]]) {
+    const sc = new THREE.Mesh(screwGeo, screwMat); sc.position.set(x, 0.052, z); add(sc, lap, [0, -0.95, 0.35]);
+  }
   // выемка под палец
   const notch = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 40, 1, false, 0, Math.PI), aluDark);
   notch.rotation.y = Math.PI / 2; notch.position.set(0, T - 0.012, D / 2 + 0.01); notch.scale.set(1, 1, 0.25);
-  add(notch, lap, [0, -0.75, 0]);
+  add(notch, lap, [0, 0.32, -0.65]);
   // ножки
   for (const [x, z] of [[-1.35, -0.85], [1.35, -0.85], [-1.35, 0.85], [1.35, 0.85]]) {
     const f = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.025, 24), rubber); f.position.set(x, -0.008, z);
-    add(f, lap, [0, -1.15, 0]);
+    add(f, lap, [0, -1.25, 0.35]);
   }
   // порты
   for (const [z, w] of [[-0.55, 0.16], [-0.3, 0.16], [0.1, 0.08]]) {
-    const pt = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.035, w, 2, 0.008), portMat); pt.position.set(-W / 2 - 0.002, 0.06, z);
-    add(pt, lap, [-0.5, -0.4, 0]);
+    const pt = new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.035, w, 2, 0.008), portMat); pt.position.set(-W / 2 - 0.002, 0.07, z);
+    add(pt, lap, [-0.35, 0.32, -0.65]);
   }
   const led = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.012, 0.04), new THREE.MeshBasicMaterial({ color: 0xe9a3ff, toneMapped: false }));
-  led.position.set(W / 2 + 0.002, 0.06, 0.4); add(led, lap, [0.5, -0.4, 0]);
-  // клавиатура
+  led.position.set(W / 2 + 0.002, 0.07, 0.4); add(led, lap, [0.35, 0.32, -0.65]);
+
+  // ---- начинка (видна только при разборе) ----
+  const IN = [0, -0.3, 0.75];
+  const pcbTex = tex(1024, 420, (g, w, h) => {
+    g.fillStyle = '#0d2219'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(214,170,90,.55)'; g.lineWidth = 3;
+    for (let i = 0; i < 70; i++) {
+      let x = Math.random() * w, y = Math.random() * h; g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 4; k++) { if (k % 2) y += (Math.random() - .5) * 160; else x += (Math.random() - .5) * 260; g.lineTo(x, y); }
+      g.stroke(); g.fillStyle = 'rgba(230,190,110,.8)'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+    }
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '600 26px monospace'; g.fillText('DANIL.DEV  MB-01  REV 2.6', 40, h - 30);
+    for (let i = 0; i < 26; i++) { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.strokeRect(40 + (i % 13) * 74, 40 + Math.floor(i / 13) * 40, 40, 18); }
+  });
+  const pcbMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.55, metalness: 0.2 });
+  const chipMat = new THREE.MeshStandardMaterial({ color: 0x111014, roughness: 0.4, metalness: 0.3 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0xb9b6c2, roughness: 0.25, metalness: 1 });
+  const copper = new THREE.MeshStandardMaterial({ color: 0xc8794a, roughness: 0.28, metalness: 1 });
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.014, 0.64), pcbMat); pcb.position.set(0.6, 0.058, -0.6); add(pcb, lap, IN);
+  const cpu = new THREE.Mesh(new RoundedBoxGeometry(0.26, 0.022, 0.26, 2, 0.006), steel); cpu.position.set(0.42, 0.075, -0.6); add(cpu, lap, IN);
+  const gpu = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.02, 0.2, 2, 0.006), steel); gpu.position.set(0.78, 0.074, -0.66); add(gpu, lap, IN);
+  for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.012, 0.07), chipMat); c.position.set(1.05 + (i % 2) * 0.13, 0.07, -0.82 + Math.floor(i / 2) * 0.1); add(c, lap, IN); }
+  for (let i = 0; i < 10; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.012, 0.035), chipMat); c.position.set(0.2 + Math.random() * 1.1, 0.07, -0.86 + Math.random() * 0.12); add(c, lap, IN); }
+  const ssd = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.01, 0.13), pcbMat); ssd.position.set(1.0, 0.07, -0.38); add(ssd, lap, IN);
+  for (let i = 0; i < 2; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.01, 0.09), chipMat); c.position.set(0.88 + i * 0.2, 0.078, -0.38); add(c, lap, IN); }
+  // тепловая трубка от процессора к вентилятору
+  const pipe = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0.42, 0.09, -0.6), V3(0.15, 0.09, -0.72), V3(-0.25, 0.09, -0.72), V3(-0.62, 0.09, -0.88)]), 40, 0.02, 12), copper);
+  add(pipe, lap, IN);
+  // вентилятор
+  const fan = new THREE.Group(); fan.position.set(-0.55, 0.075, -0.58);
+  fan.add(new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.04, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0x1a181e, roughness: 0.5, side: THREE.DoubleSide })));
+  fan.add(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.042, 32), new THREE.MeshStandardMaterial({ color: 0x2a2730, roughness: 0.3, metalness: 0.4 })));
+  const bladeMat = new THREE.MeshStandardMaterial({ color: 0x3a3542, roughness: 0.4, metalness: 0.2 });
+  const rotor = new THREE.Group(); fan.add(rotor);
+  for (let i = 0; i < 13; i++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.004, 0.055), bladeMat); bl.position.set(Math.cos(i / 13 * 6.283) * 0.165, 0, Math.sin(i / 13 * 6.283) * 0.165); bl.rotation.set(0.35, -i / 13 * 6.283, 0); rotor.add(bl); }
+  add(fan, lap, IN);
+  // радиатор
+  for (let i = 0; i < 16; i++) { const fin = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.035, 0.16), copper); fin.position.set(-0.85 + i * 0.03, 0.075, -0.95); add(fin, lap, IN); }
+  // аккумулятор
+  const batTex = tex(512, 256, (g, w, h) => {
+    g.fillStyle = '#1b1920'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '600 34px Inter, sans-serif'; g.fillText('Li-ion  11.4 V', 34, 70);
+    g.font = '400 24px Inter, sans-serif'; g.fillStyle = 'rgba(255,255,255,.45)'; g.fillText('4500 mAh · 52 Wh', 34, 112);
+    g.fillStyle = '#c25bff'; g.fillRect(34, 150, 120, 10);
+  });
+  const batMat = new THREE.MeshStandardMaterial({ map: batTex, roughness: 0.6 });
+  for (const x of [-0.82, 0, 0.82]) { const c = new THREE.Mesh(new RoundedBoxGeometry(0.76, 0.04, 0.56, 2, 0.012), batMat); c.position.set(x, 0.072, 0.42); add(c, lap, IN); }
+  const flex = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.003, 0.55), new THREE.MeshStandardMaterial({ color: 0xd08a2a, roughness: 0.45, metalness: 0.3 }));
+  flex.position.set(0.3, 0.066, -0.05); add(flex, lap, IN);
+  // динамики-модули
+  for (const sx of [-1, 1]) { const sp = new THREE.Mesh(new RoundedBoxGeometry(0.17, 0.04, 0.95, 2, 0.015), chipMat); sp.position.set(sx * 1.43, 0.07, -0.3); add(sp, lap, [sx * 0.15, -0.3, 0.75]); }
+
+  // ---- клавиатура ----
   const kz = -0.3, kw = 2.66;
-  const well = new THREE.Mesh(new RoundedBoxGeometry(kw + 0.08, 0.01, 1.14, 2, 0.004), wellMat); well.position.set(0, T - 0.003, kz);
-  add(well, lap, [0, 0.12, 0]);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(kw, 1.08), glowMat); glow.rotation.x = -Math.PI / 2; glow.position.set(0, T + 0.003, kz);
-  add(glow, lap, [0, 0.2, 0]);
   const rows = [
     { h: 0.105, k: Array(14).fill(1) },
     { h: 0.165, k: [...Array(13).fill(1), 1.5] },
@@ -172,6 +227,50 @@ function start() {
     { h: 0.165, k: [2.25, ...Array(10).fill(1), 2.25] },
     { h: 0.165, k: [1, 1, 1, 1.25, 5, 1.25, 1, 1, 1, 1] },
   ];
+  const labels = [
+    ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '⏻'],
+    ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '⌫'],
+    ['⇥', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
+    ['⇪', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", '↵'],
+    ['⇧', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', '⇧'],
+    ['fn', '⌃', '⌥', '⌘', '', '⌘', '⌥', '◀', '▲', '▶'],
+  ];
+  const ru = { '`': 'Ё', Q: 'Й', W: 'Ц', E: 'У', R: 'К', T: 'Е', Y: 'Н', U: 'Г', I: 'Ш', O: 'Щ', P: 'З', '[': 'Х', ']': 'Ъ', A: 'Ф', S: 'Ы', D: 'В', F: 'А', G: 'П', H: 'Р', J: 'О', K: 'Л', L: 'Д', ';': 'Ж', "'": 'Э', Z: 'Я', X: 'Ч', C: 'С', V: 'М', B: 'И', N: 'Т', M: 'Ь', ',': 'Б', '.': 'Ю' };
+  const AC = 16, AR = 6, CS = 96;
+  const atlas = tex(AC * CS, AR * CS, (g) => {
+    g.textBaseline = 'middle';
+    labels.forEach((row, r) => row.forEach((t, c) => {
+      const x = c * CS, y = r * CS;
+      g.shadowColor = '#c25bff'; g.shadowBlur = 10; g.fillStyle = '#f1e6ff';
+      g.font = (t.length > 2 ? '600 22px' : '600 30px') + ' Inter, sans-serif';
+      g.fillText(t, x + 16, y + 30);
+      if (ru[t]) { g.fillStyle = '#d79bff'; g.font = '600 24px Inter, sans-serif'; g.fillText(ru[t], x + 54, y + 68); }
+    }));
+  });
+  if (document.fonts) document.fonts.ready.then(() => atlas.redraw());
+  // пластина клавиатуры с прорезями
+  const plateTex = tex(1024, 420, (g, w, h) => {
+    g.fillStyle = '#1d1a22'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#060508';
+    let yy = 12; rows.forEach(row => {
+      const tot = row.k.reduce((a, b) => a + b, 0); let xx = 10; const rh = row.h / 1.06 * (h - 24);
+      row.k.forEach(u => { const ww = u / tot * (w - 20); g.fillRect(xx + 4, yy + 4, ww - 8, rh - 8); xx += ww; }); yy += rh + 4;
+    });
+  });
+  const plate = new THREE.Mesh(new RoundedBoxGeometry(kw + 0.08, 0.012, 1.14, 2, 0.004), new THREE.MeshStandardMaterial({ map: plateTex, metalness: 0.75, roughness: 0.35 }));
+  plate.position.set(0, T - 0.002, kz); add(plate, lap, [0, 0.52, -0.65]);
+  // плёнка подсветки со светодиодами
+  const ledTex = tex(1024, 420, (g, w, h) => {
+    g.fillStyle = 'rgba(120,40,200,.25)'; g.fillRect(0, 0, w, h);
+    for (let y = 20; y < h; y += 70) for (let x = 24; x < w; x += 72) {
+      const gr = g.createRadialGradient(x, y, 0, x, y, 26); gr.addColorStop(0, 'rgba(255,230,255,1)'); gr.addColorStop(0.25, 'rgba(210,120,255,.9)'); gr.addColorStop(1, 'rgba(194,91,255,0)');
+      g.fillStyle = gr; g.fillRect(x - 26, y - 26, 52, 52);
+    }
+    g.strokeStyle = 'rgba(255,200,255,.35)'; g.lineWidth = 2; for (let y = 20; y < h; y += 70) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  });
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(kw, 1.08), new THREE.MeshBasicMaterial({ map: ledTex, transparent: true, opacity: 0.9, toneMapped: false, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.rotation.x = -Math.PI / 2; glow.position.set(0, T + 0.004, kz); add(glow, lap, [0, 0.66, -0.65]);
+
   const gap = 0.024, unit = (kw - gap * 13) / 14.5;
   const geoCache = {};
   const keyGeo = (w, h) => geoCache[w + 'x' + h] ||= new RoundedBoxGeometry(w, 0.032, h, 3, 0.012);
@@ -180,30 +279,37 @@ function start() {
     const total = row.k.reduce((a, b) => a + b, 0);
     const scale = (kw - gap * (row.k.length - 1)) / (total * unit);
     let x = -kw / 2;
-    row.k.forEach((u) => {
+    row.k.forEach((u, ci) => {
       const w = u * unit * scale;
       const key = new THREE.Mesh(keyGeo(+w.toFixed(3), row.h), ri === 0 ? keyMat : keyTop);
       key.position.set(x + w / 2, T + 0.018, rz + row.h / 2);
+      const t = labels[ri][ci];
+      if (t) {
+        const lt = atlas.clone(); lt.repeat.set(1 / AC, 1 / AR); lt.offset.set(ci / AC, 1 - (ri + 1) / AR);
+        const sz = Math.min(w, row.h) * 0.94;
+        const lab = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), new THREE.MeshBasicMaterial({ map: lt, transparent: true, toneMapped: false, depthWrite: false }));
+        lab.rotation.x = -Math.PI / 2; lab.position.set(-(w - sz) / 2, 0.0165, 0); key.add(lab);
+      }
       const r = Math.random();
-      add(key, lap, [0, 0.45 + r * 0.55 + Math.abs(x) * 0.08, 0.05 * (r - 0.5)], [(r - 0.5) * 0.5, (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.5]);
+      add(key, lap, [0, 0.82 + r * 0.45 + Math.abs(x) * 0.06, -0.65 + 0.05 * (r - 0.5)], [(r - 0.5) * 0.45, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.45]);
       x += w + gap;
     });
     rz += row.h + gap;
   });
   // тачпад
   const pad = new THREE.Mesh(new RoundedBoxGeometry(1.2, 0.012, 0.74, 4, 0.006), padMat); pad.position.set(0, T + 0.001, 0.64);
-  add(pad, lap, [0, 0.3, 0.45], [0.25, 0, 0]);
-  // динамики
+  add(pad, lap, [0, 0.5, -0.62], [0.12, 0, 0]);
+  // решётки динамиков
   for (const s of [-1, 1]) {
     const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 1.06), grillMat); gr.rotation.x = -Math.PI / 2; gr.position.set(s * 1.47, T + 0.002, kz);
-    add(gr, lap, [s * 0.35, 0.25, 0]);
+    add(gr, lap, [s * 0.3, 0.42, -0.65]);
   }
   // петля
   const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 2.5, 32), aluDark); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, T + 0.01, -D / 2 + 0.02);
-  add(hinge, lap, [0, 0.5, -0.35]);
+  add(hinge, lap, [0, 0.75, -1.0]);
   // крышка
   const lid = new THREE.Group(); lid.position.set(0, T + 0.01, -D / 2 + 0.03); lid.rotation.x = -0.26;
-  add(lid, lap, [0, 0.95, -0.55], [-0.12, 0, 0]);
+  add(lid, lap, [0, 1.5, -1.35], [-0.12, 0, 0]);
   const LH = 2.14;
   const shell = new THREE.Mesh(new RoundedBoxGeometry(W, LH, 0.07, 6, 0.032), alu); shell.position.set(0, LH / 2, -0.035);
   add(shell, lid, [0, 0, -0.25]);
@@ -243,21 +349,21 @@ function start() {
     if (aspect < 0.8) return {
       dist: 15.5, look: V(0, 0.6, 0),
       H: { lp: V(0, -2.35, 0), lry: -0.5, ls: 0.82, t: [V(-1.55, -0.15, 0.6), V(1.6, 0.1, 0.4), V(1.5, -3.6, 0.9)] },
-      E: { lp: V(0, 0.1, 0), lry: -0.3, ls: 0.58, t: [V(-1.55, 2.5, 0.6), V(1.55, 2.5, 0.6), V(1.6, 0.4, 0.8)] },
+      E: { lp: V(0, -0.05, 0), lry: -0.3, ls: 0.5, t: [V(-1.55, 2.5, 0.6), V(1.55, 2.5, 0.6), V(1.6, 0.4, 0.8)] },
       F: { lp: V(0, -2.4, 0), lry: -0.15, ls: 0.82, t: [V(-1.3, -0.1, 0.7), V(0, 0.35, 0.7), V(1.3, -0.1, 0.7)] },
       dock: true, ts: 0.75
     };
     if (aspect < 1.25) return {
       dist: 12, look: V(0, 0.7, 0),
       H: { lp: V(0, -1.5, 0), lry: -0.5, ls: 0.9, t: [V(-2.3, -0.2, 0.5), V(2.3, 0.2, 0.4), V(2.0, -2.4, 0.9)] },
-      E: { lp: V(0, -0.35, 0), lry: -0.3, ls: 0.68, t: [V(-2.35, 2.0, 0.5), V(2.35, 2.0, 0.5), V(2.35, -0.4, 0.8)] },
+      E: { lp: V(0, -0.6, 0), lry: -0.3, ls: 0.6, t: [V(-2.35, 2.0, 0.5), V(2.35, 2.0, 0.5), V(2.35, -0.4, 0.8)] },
       F: { lp: V(0, -1.5, 0), lry: -0.2, ls: 0.9, t: [V(-2.2, 0.6, 0.6), V(0, 1.05, 0.6), V(2.2, 0.6, 0.6)] },
       dock: true, ts: 0.85
     };
     return {
       dist: 10, look: V(0, 0.75, 0),
       H: { lp: V(2.05, -0.35, 0), lry: -0.55, ls: 1, t: [V(0.05, 2.15, 0.6), V(3.8, 1.95, 0.3), V(3.9, -0.55, 1)] },
-      E: { lp: V(0, -0.65, 0), lry: -0.3, ls: 0.7, t: [V(-2.45, 2.0, 0.4), V(2.45, 0.75, 0.4), V(-2.45, -0.65, 0.6)] },
+      E: { lp: V(0, -0.75, 0), lry: -0.3, ls: 0.72, t: [V(-2.45, 2.0, 0.4), V(2.45, 0.75, 0.4), V(-2.45, -0.65, 0.6)] },
       F: { lp: V(2.05, -0.35, 0), lry: -0.42, ls: 1, t: [V(0.45, 1.85, 0.6), V(2.05, 2.55, 0.4), V(3.65, 1.85, 0.6)] },
       dir: ['left', 'right', 'left'], ts: 1
     };
@@ -320,7 +426,7 @@ function start() {
     const bob = reduce ? 0 : Math.sin(now * 0.9) * 0.06;
     lap.position.y += bob * (1 - e);
     lap.rotation.y = THREE.MathUtils.lerp(THREE.MathUtils.lerp(L.H.lry, L.E.lry, a), L.F.lry, b) + mxs * 0.25 + (reduce ? 0 : Math.sin(now * 0.35) * 0.05);
-    lap.rotation.x = 0.08 + e * 0.12 + mys * 0.08;
+    lap.rotation.x = 0.08 + e * 0.32 + mys * 0.08;
     lap.scale.setScalar(THREE.MathUtils.lerp(THREE.MathUtils.lerp(L.H.ls, L.E.ls, a), L.F.ls, b));
     if (force || Math.abs(e - last) > 1e-4) {
       for (const q of parts) {
@@ -330,6 +436,7 @@ function start() {
       last = e;
     }
 
+    rotor.rotation.y += 0.02 + e * 0.25;
     // плитки
     tiles.forEach((t, i) => {
       t.position.copy(L.H.t[i]).lerp(L.E.t[i], a).lerp(L.F.t[i], b);

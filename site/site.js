@@ -89,7 +89,7 @@ if __name__ == "__main__":
         const i = (L.start + first + r) % src.length, line = src[i];
         const y = H - (r * lh - shift) - 6;
         const k = (i * 7 + L.start) % cols.length;
-        g.globalAlpha = 0.085;
+        g.globalAlpha = 0.12;
         g.fillStyle = cols[k];
         g.fillText(line, L.x, y);
       }
