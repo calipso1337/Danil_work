@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Danil.dev — сайты, Telegram-боты и курсовые</title>
-<meta name="claude:search" content="Личный сайт фрилансера-разработчика: главная страница с услугами (разработка сайтов, Telegram-ботов, курсовые работы), описанием, этапами работы и ссылкой на Telegram. Зелёно-белое оформление с иллюстрацией окна сайта и чата бота, как портфолио-визитка.">
+<meta name="claude:search" content="Личный сайт разработчика-фрилансера в тёмной чёрно-фиолетовой гамме: детальная 3D-модель ноутбука, вокруг которой летают стеклянные иконки услуг (сайты, Telegram-боты, курсовые). При прокрутке ноутбук разлетается на детали и появляются описания услуг с ценами, затем собирается обратно. Ниже этапы работы, блок обо мне и ссылка на Telegram.">
 <meta name="description" content="Разработка сайтов, Telegram-ботов и помощь с курсовыми работами. Заказы через Telegram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,28 +17,29 @@
 <nav aria-label="Разделы"><a href="index.html">Главная</a><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="contacts.html">Заказать</a></nav>
 </div></header>
 <main>
-<section class="hero" style="padding-top:56px"><div class="wrap">
-<div>
+<section class="story" id="story">
+<div class="sticky">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="ph hero-text" data-ph="hero">
 <span class="tag">Принимаю заказы</span>
-<h1>Делаю сайты, Telegram-ботов и курсовые работы под ключ</h1>
-<p>Привет, я <span data-name>Данил</span>, разработчик. Беру задачу целиком: от идеи и технического задания до запуска и правок. Пишите в Telegram, отвечаю быстро.</p>
-<div class="acts"><a class="btn" data-tg href="#">Написать в Telegram</a><a class="btn ghost" href="services.html">Подробнее</a></div>
+<h1>Сайты, Telegram-боты и курсовые под ключ</h1>
+<p>Привет, я <span data-name>Данил</span>, разработчик. Беру задачу целиком: от идеи до запуска и правок. Пишите в Telegram, отвечаю быстро.</p>
+<div class="acts"><a class="btn" data-tg href="#">Написать в Telegram</a><a class="btn ghost" href="#services">Подробнее</a></div>
 </div>
-<div class="stage" aria-label="3D-модель ноутбука с открытым сайтом на экране">
-<div class="scene"><div class="laptop">
-<div class="lid"><div class="screen">
-<div class="sbar"><i></i><i></i><i></i><span></span></div>
-<div class="sbody">
-<div class="stext"><b></b><b class="s2"></b><em></em><em class="s2"></em><a href="services.html" class="sbtn">Подробнее</a></div>
-<div class="simg"></div>
+<div class="ph ph-title" data-ph="title" id="services">
+<span class="tag">Чем я занимаюсь</span>
+<h2>Три направления, один разработчик</h2>
 </div>
-<div class="srow"><i></i><i></i><i></i></div>
-</div></div>
-<div class="base"><div class="keys"></div><div class="pad"></div><div class="lip"></div></div>
-</div></div>
-<div class="shadow"></div>
+<div class="callouts"><article class="callout c0" data-i="0"><span class="cdot"></span><h3>Сайты</h3><p>Лендинги, визитки и многостраничные сайты. Адаптив под телефоны, быстрая загрузка, формы заявок.</p><div class="cfoot"><b>15 000–30 000 ₽</b><a href="services.html#web">Подробнее</a></div></article><article class="callout c1" data-i="1"><span class="cdot"></span><h3>Telegram-боты</h3><p>Приём заказов, запись, рассылки, оплата. Бот работает 24/7 вместо вас.</p><div class="cfoot"><b>3 000 ₽</b><a href="services.html#bot">Подробнее</a></div></article><article class="callout c2" data-i="2"><span class="cdot"></span><h3>Курсовые работы</h3><p>Курсовые по программированию: рабочий код, пояснительная записка, оформление по ГОСТ.</p><div class="cfoot"><b>1 500–2 000 ₽</b><a href="services.html#doc">Подробнее</a></div></article></div>
+<div class="ph final" data-ph="final">
+<span class="tag">Всё собрано</span>
+<h2>Соберу и ваш проект</h2>
+<p>Опишите задачу в паре предложений, отвечу с ценой и сроком.</p>
+<div class="acts"><a class="btn" data-tg href="#">Обсудить проект</a><a class="btn ghost" href="prices.html">Все цены</a></div>
 </div>
-</div></section>
+<div class="ph hint" data-ph="hint">Листайте вниз</div>
+</div>
+</section>
 <div class="band"><div class="wrap">
 <div><b>3</b><span>направления работы</span></div>
 <div><b>от 1 дня</b><span>срок для простых задач</span></div>
@@ -46,9 +47,9 @@
 <div><b>24/7</b><span>связь в Telegram</span></div>
 </div></div>
 <section><div class="wrap">
-<h2>Чем я занимаюсь</h2>
-<p class="lead">Три направления, в каждом довожу работу до результата, который можно сразу использовать.</p>
-<div class="grid"><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 14l-2 2 2 2M16 14l2 2-2 2M13 13l-2 6"/></svg></div><h3>Сайты</h3><p>Лендинги, визитки, многостраничные сайты и интернет-магазины. Адаптивная вёрстка, быстрая загрузка, понятная структура.</p><a class="btn ghost" href="services.html#web">Подробнее</a></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></div><h3>Telegram-боты</h3><p>Боты для записи, приёма заказов, рассылок, оплаты и автоматизации рутины. Админ-панель и база данных по необходимости.</p><a class="btn ghost" href="services.html#bot">Подробнее</a></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Курсовые работы</h3><p>Курсовые по программированию и IT: код, пояснительная записка, оформление по ГОСТ и методичке, помощь с подготовкой к защите.</p><a class="btn ghost" href="services.html#doc">Подробнее</a></article></div>
+<h2>Как проходит работа</h2>
+<p class="lead">Четыре шага от заявки до готового результата.</p>
+<div class="steps"><div><h3>Заявка</h3><p>Пишете в Telegram или заполняете форму: что нужно и к какому сроку.</p></div><div><h3>Обсуждение</h3><p>Уточняю детали, называю точную цену и срок. Фиксируем договорённость.</p></div><div><h3>Работа</h3><p>Делаю по этапам и показываю промежуточный результат.</p></div><div><h3>Сдача</h3><p>Передаю готовую работу, вношу правки, помогаю с запуском или защитой.</p></div></div>
 </div></section>
 <section class="mist"><div class="wrap about">
 <div>
@@ -66,12 +67,7 @@
 <div><dt>Правки</dt><dd>бесплатно в рамках задачи</dd></div>
 </dl>
 </div></section>
-<section><div class="wrap">
-<h2>Как проходит работа</h2>
-<p class="lead">Четыре шага от заявки до готового результата.</p>
-<div class="steps"><div><h3>Заявка</h3><p>Пишете в Telegram или заполняете форму: что нужно и к какому сроку.</p></div><div><h3>Обсуждение</h3><p>Уточняю детали, называю точную цену и срок. Фиксируем договорённость.</p></div><div><h3>Работа</h3><p>Делаю по этапам и показываю промежуточный результат.</p></div><div><h3>Сдача</h3><p>Передаю готовую работу, вношу правки, помогаю с запуском или защитой.</p></div></div>
-</div></section>
-<section style="padding-top:0"><div class="wrap"><div class="cta">
+<section><div class="wrap"><div class="cta">
 <div><h2>Есть задача?</h2><p>Опишите её в паре предложений, отвечу с ценой и сроком.</p></div>
 <a class="btn" data-tg href="#">Написать в Telegram</a>
 </div></div></section>
@@ -81,5 +77,6 @@
 <a data-tg href="#">Telegram: <span data-tg-text>@your_username</span></a>
 </div></footer>
 <script src="site.js"></script>
+<script type="module" src="hero3d.js"></script>
 </body>
 </html>
