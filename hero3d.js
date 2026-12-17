@@ -390,6 +390,8 @@ function start() {
     renderer.setSize(vw, vh, false);
     camera.aspect = vw / vh; L = layout(camera.aspect);
     story.classList.toggle('dock', !!L.dock);
+    story.classList.toggle('short', !L.dock && vh < 860);
+    L.top = !L.dock && vh < 700 ? 140 : L.top;
     cards.forEach(c => { c.style.transform = ''; });
     camera.position.set(0, 2.4, L.dist); camera.lookAt(L.look); camera.updateProjectionMatrix();
     tick(true);
@@ -458,6 +460,7 @@ function start() {
     const oMid = ss(0.3, 0.42, P) * (1 - ss(0.64, 0.72, P));
     setVis(ph.title, oMid, 20);
     setVis(ph.final, ss(0.8, 0.9, P), 30, innerWidth > 900 ? 'translateY(-50%)' : '');
+    const placed = [];
     cards.forEach((c, i) => {
       const o = ss(0.33 + i * 0.03, 0.45 + i * 0.03, P) * (1 - ss(0.63, 0.7, P));
       c.style.opacity = o.toFixed(3);
@@ -475,9 +478,22 @@ function start() {
       } else {
         x = sx - cw / 2; y = d === 'up' ? sy - r - 40 - ch : sy + r + 40; dy = d === 'up' ? -16 : 16;
       }
-      x = clamp(x, 8, vw - cw - 8); y = clamp(y, L.top || 70, vh - ch - 8);
-      c.style.transform = `translate(${(x + (1 - o) * dx).toFixed(1)}px,${(y + (1 - o) * dy).toFixed(1)}px)`;
+      x = clamp(x, 8, vw - cw - 8);
+      placed.push({ c, d, x, y, ch, o, dx, dy });
     });
+    // карточки одной стороны не налезают друг на друга
+    const top = L.top || 70, gapY = 12;
+    for (const side of ['left', 'right', 'up', 'down']) {
+      const col = placed.filter(q => q.d === side).sort((m, n) => m.y - n.y);
+      if (!col.length) continue;
+      for (let k = 0; k < col.length; k++) col[k].y = Math.max(col[k].y, k ? col[k - 1].y + col[k - 1].ch + gapY : top);
+      const over = col[col.length - 1].y + col[col.length - 1].ch - (vh - 8);
+      if (over > 0) {
+        col[col.length - 1].y -= over;
+        for (let k = col.length - 2; k >= 0; k--) col[k].y = Math.min(col[k].y, col[k + 1].y - col[k].ch - gapY);
+      }
+    }
+    for (const q of placed) q.c.style.transform = `translate(${(q.x + (1 - q.o) * q.dx).toFixed(1)}px,${(q.y + (1 - q.o) * q.dy).toFixed(1)}px)`;
 
     renderer.render(scene, camera);
   }
