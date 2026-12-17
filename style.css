@@ -10,7 +10,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .logo{font:500 20px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.logo img{display:block;width:34px;height:34px}.logo b{color:var(--acc2);font-weight:500}
 nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
 nav a{text-decoration:none;padding:10px 12px;border-radius:10px;color:var(--mute);white-space:nowrap;font-size:15px}
 nav a:hover{color:var(--ink);background:var(--mist)}nav a[aria-current]{color:var(--ink);font-weight:600}
