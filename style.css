@@ -150,3 +150,24 @@ table{background:rgb(12 9 14/.88)}
 .story.live.short .callout{padding:12px 14px;width:min(220px,20vw)}.story.live.short .callout h3{font-size:15px;margin-bottom:4px}
 .story.live.short .callout p{font-size:12px;line-height:1.45;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .story.live.short .cfoot b{font-size:14px}.story.live.short .cfoot a{padding:6px 10px;font-size:12.5px}
+/* нижняя часть страницы */
+section.mist{padding:64px 0}
+.ctasec{padding:8px 0 56px}
+.cta{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px 40px;align-items:center}
+.ctatext h2{margin-bottom:10px}
+.perks{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.perks li{background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:14px;line-height:1.35}
+.perks b{display:block;font:500 18px Unbounded,sans-serif;color:var(--ink);margin-bottom:4px}
+.ctaacts{display:grid;gap:12px}
+footer{padding:48px 0 0;background:linear-gradient(180deg,transparent,rgb(35 13 33/.65));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+footer .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;justify-content:normal}
+.fbrand p{margin-top:14px;font-size:14px;max-width:34ch}
+.fcol{display:flex;flex-direction:column;gap:10px;margin:0;overflow:visible;align-items:flex-start}
+.fcol h4{margin:0 0 4px;font:500 14px Unbounded,sans-serif;color:var(--ink)}
+.fcol a{text-decoration:none;color:var(--mute);padding:0;font-size:14.5px}.fcol a:hover{color:var(--ink);background:none}
+.fcol i{font-style:normal;color:var(--acc2);margin-left:6px;font-size:13px}
+.fbtn{min-height:42px;padding:0 18px;font-size:14px;margin-top:4px;color:var(--ink)!important}
+footer .fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;padding-bottom:22px;font-size:13px}
+@media(max-width:900px){.cta{grid-template-columns:minmax(0,1fr)}.ctaacts{grid-template-columns:repeat(2,max-content)}footer .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.perks{grid-template-columns:minmax(0,1fr)}.ctaacts{grid-template-columns:minmax(0,1fr)}footer .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
+.fcol a.fbtn{padding:0 18px}.fcol i{white-space:nowrap}
