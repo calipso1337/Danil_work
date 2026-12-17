@@ -1,7 +1,7 @@
 :root{color-scheme:dark;--bg:#08070a;--plum:#230d21;--ink:#f4eef6;--mute:#b8a8bf;--line:rgb(255 255 255/.1);--card:rgb(255 255 255/.04);--acc:#c25bff;--acc2:#e9a3ff;--pink:#ff3ea5;--cyan:#38c8ff;--amber:#ff9a3d}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;background:var(--bg)}
-body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2b0f2a,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;background:radial-gradient(1200px 700px at 80% -10%,#2b0f2a,transparent 60%) var(--bg) fixed}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:500;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(30px,4.6vw,52px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:19px}
 p{margin:0 0 1em;max-width:66ch}a{color:inherit}
@@ -138,3 +138,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .story.live.dock .callout h3{padding-left:18px;font-size:15px}
 .story.live.dock .callout p{font-size:12.5px;margin-bottom:8px}
 @media(max-width:600px){.story.live.dock .callouts{grid-template-columns:minmax(0,1fr);gap:8px}.story.live.dock .callout{padding:10px 12px}.story.live.dock .cdot{top:15px;left:12px}.story.live.dock .callout h3{margin-bottom:4px}.story.live.dock .callout{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.story.live.dock .callout h3{margin:0;flex:1}.story.live.dock .callout p{display:none}.story.live.dock .cfoot{gap:10px}}
+
+#codebg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,rgb(0 0 0/.35),#000 85%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,rgb(0 0 0/.3),#000 90%);filter:blur(.4px)}
+table,.facts,form,.card,.steps div,.svc,.tgcard{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+table{background:rgb(12 9 14/.88)}
